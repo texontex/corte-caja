@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Corte Santo Pecado</title>
+<style>
+body { font-family: Arial; background:#111; color:#fff; padding:20px; }
+h1 { color:#00ff88; }
+input { padding:10px; margin:5px 0 10px 0; width:220px; }
+.section { margin-top:20px; }
+.result { font-size:20px; margin-top:20px; }
+.ok { color:#00ff88; }
+.error { color:#ff4444; }
+label { font-size:12px; color:#aaa; display:block; }
+</style>
+</head>
+
+<body>
+
+<h1>💸 Corte de Caja PRO</h1>
+
+<div class="section">
+<h3>📊 Ventas</h3>
+<label>Ventas totales del día (dato del POS)</label>
+<input type="number" id="ventas">
+</div>
+
+<div class="section">
+<h3>💳 Pagos digitales</h3>
+<label>Cobros realizados con tarjeta</label>
+<input type="number" id="tarjeta">
+
+<label>Cobros por transferencia</label>
+<input type="number" id="transferencia">
+</div>
+
+<div class="section">
+<h3>💰 Efectivo en cajas</h3>
+<label>Dinero en caja (cambio)</label>
+<input type="number" id="caja">
+
+<label>Dinero en cartera (lo que traes contigo)</label>
+<input type="number" id="cartera">
+</div>
+
+<div class="section">
+<h3>💸 Salidas de efectivo</h3>
+<label>Compras del día (insumos, vueltas, etc.)</label>
+<input type="number" id="compras">
+
+<label>Sueldos pagados</label>
+<input type="number" id="sueldos">
+</div>
+
+<div class="section">
+<h3>🏦 Conteo final</h3>
+<label>Total de efectivo contado al final del día</label>
+<input type="number" id="final">
+</div>
+
+<br>
+<button onclick="calcular()">Calcular</button>
+
+<div class="result" id="resultado"></div>
+
+<script>
+function calcular(){
+
+let ventas = parseFloat(document.getElementById("ventas").value) || 0;
+let tarjeta = parseFloat(document.getElementById("tarjeta").value) || 0;
+let transferencia = parseFloat(document.getElementById("transferencia").value) || 0;
+let caja = parseFloat(document.getElementById("caja").value) || 0;
+let cartera = parseFloat(document.getElementById("cartera").value) || 0;
+let compras = parseFloat(document.getElementById("compras").value) || 0;
+let sueldos = parseFloat(document.getElementById("sueldos").value) || 0;
+let final = parseFloat(document.getElementById("final").value) || 0;
+
+// Dinero físico en el día
+let efectivoDia = caja + cartera;
+
+// Efectivo esperado según ventas
+let esperado = ventas - tarjeta - transferencia - compras - sueldos;
+
+// Diferencia contra lo contado al final
+let diferencia = final - esperado;
+
+let resultado = `
+💰 Efectivo del día (cajas + cartera): $${efectivoDia.toFixed(2)} <br>
+📊 Efectivo esperado: $${esperado.toFixed(2)} <br>
+🏦 Efectivo contado final: $${final.toFixed(2)} <br><br>
+`;
+
+if(diferencia === 0){
+    resultado += `<span class="ok">✔ Todo cuadra perfecto 😎</span>`;
+}else if(diferencia > 0){
+    resultado += `<span class="error">⚠ Sobra dinero: $${diferencia.toFixed(2)}</span>`;
+}else{
+    resultado += `<span class="error">⚠ Falta dinero: $${Math.abs(diferencia).toFixed(2)}</span>`;
+}
+
+document.getElementById("resultado").innerHTML = resultado;
+}
+</script>
+
+</body>
+</html>
